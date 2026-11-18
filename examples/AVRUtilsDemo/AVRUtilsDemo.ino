@@ -1,11 +1,10 @@
 /*
- *  AVRUtilsDemo.cpp
+ *  AVRUtilsDemo.ino
  *
  *  Demo of 2 seconds sleep with watchdog
  *  Demo of printRAMAndStackInfo() and printStackUnusedAndUsedBytes ()
  *
  *  Copyright (C) 2020-2026  Armin Joachimsmeyer
- *  armin.joachimsmeyer@gmail.com
  *
  *  This file is part of Arduino-Utils https://github.com/ArminJo/Arduino-Utils.
  *
@@ -20,7 +19,7 @@
  *  See the GNU General Public License for more details.
 
  *  You should have received a copy of the GNU General Public License
- *  along with this program. If not, see <http://www.gnu.org/licenses/gpl.html>.
+ *  along with this program. If not, see <https://www.gnu.org/licenses/gpl-3.0.html>.
  *
  */
 
@@ -175,7 +174,7 @@ void setup() {
     Serial.print(F(", &DummyArray["));
     Serial.print(SIZE_OF_DUMMY_ARRAY - 1);
     Serial.print(F("]=0x"));
-    Serial.println((uint16_t) &sDummyArray[SIZE_OF_DUMMY_ARRAY - 1], HEX);
+    Serial.println((uintptr_t) &sDummyArray[SIZE_OF_DUMMY_ARRAY - 1], HEX);
     Serial.flush();
 
     pinMode(LED_PIN, OUTPUT);
@@ -223,7 +222,7 @@ void setup() {
     Serial.print(F("Dump current stack: "));
     printStackDump();
     Serial.print(F("\"__builtin_return_address(0)\" yields the return address of the current function \"setup()\" =0x"));
-    Serial.println((uint16_t) __builtin_return_address(0), HEX);
+    Serial.println((uintptr_t) __builtin_return_address(0), HEX);
     Serial.println();
 
     /*
